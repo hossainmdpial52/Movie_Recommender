@@ -9,8 +9,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #131520;
-      color: #fff;
+      background-color: #ffffff;
+      color: #111111;
       min-height: 100vh;
     }
     /* Navbar */
@@ -19,20 +19,20 @@
       justify-content: space-between;
       align-items: center;
       padding: 20px 40px;
-      background-color: #131520;
-      border-bottom: 1px solid #2a2c3a;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
     }
     .logo {
       font-size: 24px;
       font-weight: 700;
-      color: #fff;
+      color: #111111;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .logo span { color: #9b6dff; }
+    .logo span { color: #6c4cff; }
     .logo-icon {
-      background: #9b6dff;
+      background: #6c4cff;
       padding: 6px;
       border-radius: 8px;
       display: flex;
@@ -44,14 +44,14 @@
       gap: 30px;
     }
     .nav-links a {
-      color: #a0a3b8;
+      color: #555555;
       text-decoration: none;
       font-weight: 500;
       font-size: 15px;
       transition: color 0.2s;
     }
     .nav-links a.active, .nav-links a:hover {
-      color: #fff;
+      color: #111111;
     }
 
     /* Hero Section */
@@ -63,10 +63,11 @@
       font-size: 42px;
       font-weight: 800;
       margin-bottom: 15px;
+      color: #111111;
     }
-    .hero h1 span { color: #9b6dff; }
+    .hero h1 span { color: #6c4cff; }
     .hero p {
-      color: #a0a3b8;
+      color: #555555;
       font-size: 18px;
       margin-bottom: 40px;
     }
@@ -80,8 +81,8 @@
     .search-box {
       display: flex;
       align-items: center;
-      background: #1c1f2e;
-      border: 1px solid #2a2c3a;
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
       border-radius: 12px;
       padding: 0 20px;
       width: 100%;
@@ -89,22 +90,22 @@
     .search-box input {
       background: transparent;
       border: none;
-      color: #fff;
+      color: #111111;
       font-size: 16px;
       padding: 18px 10px;
       width: 100%;
       outline: none;
     }
     .search-box input::placeholder {
-      color: #6b6e85;
+      color: #999999;
     }
     .search-box svg {
-      color: #6b6e85;
+      color: #999999;
       width: 20px;
       height: 20px;
     }
     .search-btn {
-      background: #9b6dff;
+      background: #6c4cff;
       color: #fff;
       border: none;
       padding: 0 30px;
@@ -117,7 +118,7 @@
       gap: 8px;
       transition: background 0.2s;
     }
-    .search-btn:hover { background: #8352f0; }
+    .search-btn:hover { background: #5538e0; }
 
     /* Results Section */
     .results-container {
@@ -132,9 +133,10 @@
       font-size: 20px;
       font-weight: 600;
       margin-bottom: 30px;
+      color: #111111;
     }
     .results-header svg {
-      color: #9b6dff;
+      color: #6c4cff;
       width: 24px;
       height: 24px;
     }
@@ -144,22 +146,22 @@
       gap: 25px;
     }
     .movie-card {
-      background: #1c1f2e;
+      background: #ffffff;
       border-radius: 12px;
       overflow: hidden;
       transition: transform 0.2s;
       cursor: pointer;
-      border: 1px solid #2a2c3a;
+      border: 1px solid #e0e0e0;
     }
     .movie-card:hover {
       transform: translateY(-5px);
-      border-color: #9b6dff;
+      border-color: #6c4cff;
     }
     .movie-poster {
       width: 100%;
       aspect-ratio: 2/3;
       object-fit: cover;
-      background: #2a2c3a;
+      background: #f0f0f0;
     }
     .movie-info {
       padding: 15px;
@@ -168,14 +170,15 @@
       font-size: 16px;
       font-weight: 600;
       margin-bottom: 8px;
+      color: #111111;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .movie-genre {
       display: inline-block;
-      background: rgba(155, 109, 255, 0.15);
-      color: #9b6dff;
+      background: rgba(108, 76, 255, 0.1);
+      color: #6c4cff;
       padding: 4px 12px;
       border-radius: 20px;
       font-size: 12px;
@@ -183,13 +186,13 @@
     }
     .error {
       text-align: center;
-      color: #ff6b6b;
+      color: #d63333;
       margin-top: 20px;
       font-size: 16px;
     }
     .loading {
       text-align: center;
-      color: #a0a3b8;
+      color: #555555;
       margin-top: 40px;
       font-size: 18px;
     }
@@ -207,15 +210,15 @@
       Movie <span>Recommender</span>
     </div>
     <div class="nav-links">
-      <a href="#" class="active">Home</a>
-      <a href="#">About</a>
+      Home
+      About
     </div>
   </nav>
 
   <!-- Hero Section -->
   <section class="hero">
     <h1>Find Your Next <span>Favorite Movie</span></h1>
-    <p>Enter a movie you like, and discover similar movies!</p>
+    <p>Enter a movie you like, and discover similar movies!</p >
     
     <div class="search-container">
       <div class="search-box">
@@ -241,7 +244,9 @@
 
   <div id="loading" class="loading hidden">Loading recommendations...</div>
 
+  <!-- Connect frontend with backend -->
   <script>
+    // Connect to backend API
     const API_BASE = "http://localhost:5000";
 
     function handleKeyPress(e) {
@@ -266,6 +271,7 @@
       loading.classList.remove("hidden");
 
       try {
+        // Send request to backend
         const res = await fetch(`${API_BASE}/similar_movies?query=${encodeURIComponent(query)}`);
         const data = await res.json();
 
@@ -286,12 +292,12 @@
     function renderMovies(movies) {
       const grid = document.getElementById("moviesGrid");
       if (movies.length === 0) {
-        grid.innerHTML = "<p>No recommendations found.</p>";
+        grid.innerHTML = "<p>No recommendations found.</p >";
         return;
       }
       grid.innerHTML = movies.map(m => `
         <div class="movie-card">
-          <img class="movie-poster" src="${m.poster_url}" alt="${m.title}" onerror="this.src='https://via.placeholder.com/500x750?text=No+Poster'">
+          < img class="movie-poster" src="${m.poster_url}" alt="${m.title}" onerror="this.src='https://via.placeholder.com/500x750?text=No+Poster'">
           <div class="movie-info">
             <div class="movie-title" title="${m.title}">${m.title}</div>
             <span class="movie-genre">${m.genres.split('|')[0]}</span>
